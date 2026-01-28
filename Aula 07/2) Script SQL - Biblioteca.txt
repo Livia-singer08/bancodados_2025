@@ -1,0 +1,47 @@
+2) Script SQL - Biblioteca
+
+DROP DATABASE IF EXISTS biblioteca;
+CREATE DATABASE biblioteca;
+
+USE biblioteca;
+
+CREATE TABLE livros(
+    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    autor VARCHAR(100) NOT NULL,
+    ano YEAR
+);
+
+CREATE TABLE usuarios(
+    id INTEGER AUTO_INCREMENT PRIMARY KEY, 
+    nome VARCHAR (100) NOT NULL,
+    email VARCHAR (100)
+);
+
+CREATE TABLE emprestimos(
+    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INTEGER,
+    livro_id INTEGER,
+    data_retirada DATETIME,
+    data_devolucao DATETIME,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+    FOREIGN KEY (livro_id) REFERENCES livros(id)
+);
+
+INSERT INTO livros (titulo, autor, ano) 
+VALUES ("1984", "George Orwell", "1949"),
+("Harry Potter e a Pedra Filosofal", "J.K. Rowling", "1997"),
+("Amor e Gelato", "Jenna Evans Welch", "2016");
+
+INSERT INTO usuarios (nome, email) 
+VALUES ("Ana Almeida", "ana.almeida@gmail.com"),
+("Joao Silva", "joao.silva@gmail.com"),
+("Maria Oliveira", "maria.oliveira@gmail.com");
+
+INSERT INTO emprestimos (usuario_id, livro_id, data_retirada)
+VALUES (1, 1, "2025-08-20 10:00:00"),
+(2, 2, "2025-08-25 15:00:00");
+
+UPDATE emprestimos
+SET data_devolucao = "2025-09-20 16:30:00"
+WHERE id = 1;
